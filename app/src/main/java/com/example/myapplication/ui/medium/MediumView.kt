@@ -1,2 +1,54 @@
 package com.example.myapplication.ui.medium
 
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.myapplication.ui.components.RegisterForm
+import com.example.myapplication.viewmodel.RegisterViewModel
+
+@Composable
+fun MediumView(
+    viewModel: RegisterViewModel,
+    onRegister: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+
+        Text(
+            text = "FITZONE",
+            fontSize = 40.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary
+        )
+
+        Text("ENTRENA. SUPÉRATE.")
+
+        Spacer(modifier = Modifier.height(25.dp))
+
+        Text(
+            text = "Crear cuenta",
+            fontSize = 28.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        RegisterForm(
+            viewModel = viewModel,
+            wide = true,
+            onRegister = onRegister
+        )
+    }
+}
